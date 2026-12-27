@@ -828,6 +828,10 @@ video {
   border-color: var(--line);
 }
 
+.border-white\/60 {
+  border-color: rgb(255 255 255 / 0.6);
+}
+
 .bg-accent {
   background-color: var(--accent);
 }
@@ -887,6 +891,11 @@ video {
 .px-2 {
   padding-left: 0.5rem;
   padding-right: 0.5rem;
+}
+
+.px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
 }
 
 .px-4 {
@@ -1118,6 +1127,16 @@ video {
   color-scheme:dark
 }
 
+/* 使用者在 App 內的選擇，優先於外層頁面的 data-theme */
+
+:root[data-mode=light]{
+  color-scheme:light
+}
+
+:root[data-mode=dark]{
+  color-scheme:dark
+}
+
 body{
   overflow-x:clip;
   -webkit-text-size-adjust:100%
@@ -1148,6 +1167,10 @@ button{
   background-color: var(--line);
 }
 
+.active\:bg-white\/20:active {
+  background-color: rgb(255 255 255 / 0.2);
+}
+
 .active\:opacity-80:active {
   opacity: 0.8;
 }
@@ -1163,10 +1186,12 @@ button{
 /* 全螢幕時避開瀏海與底部橫條；上方狀態列一律用品牌藍底，白字才看得清楚 */
 body{padding-top:env(safe-area-inset-top)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--brand);z-index:20}
+body:has(header.sticky)::before{background:light-dark(#2440d8,#0d0f1a)}
 header.sticky{top:env(safe-area-inset-top)}
 #exp{scroll-margin-top:calc(6rem + env(safe-area-inset-top))}
 .fixed.bottom-0{padding-bottom:max(1.5rem,env(safe-area-inset-bottom))}
 </style>
+<script>try{const m=localStorage.getItem('ortho-mode');if(m==='light'||m==='dark')document.documentElement.dataset.mode=m}catch(e){}</script>
 </head>
 <body class="bg-paper text-ink font-sans text-[17px] leading-relaxed antialiased">
 <div id="app" class="mx-auto min-h-screen max-w-xl"><p class="p-6">載入中…</p></div>
@@ -74163,6 +74188,10 @@ const app=$('#app'), dlg=$('#dlg'), L='ABCD';
 // ses: 進行中的測驗。ans 每題為四個 0/1（依 data 的選項順序），dr 是目前這題尚未送出的判斷
 // sub: 首頁目前選的科別
 const SUB=[['gt','General Topics'],['bs','基礎與轉譯'],['bm','生物力學'],['tr','創傷'],['ue','上肢骨折'],['le','下肢骨折'],['se','肩與肘'],['hw','手與腕'],['hk','髖與膝'],['fa','足踝'],['sp','脊椎'],['pd','兒童骨科'],['tu','腫瘤']], BOOK={RW:['Rockwood','Rockwood Adults 10e'],RWF:['Rockwood','Rockwood Adults 10e'],RWC:['RW Children','Rockwood and Wilkins’ Fractures in Children 10e'],BM:['Biomechanics','Basic Biomechanics of the Musculoskeletal System 5e'],OKU:['OKU','Orthopaedic Knowledge Update 15'],CB:['Campbell','Campbell’s Operative Orthopaedics 15e']};
+// 外觀：存在獨立的鍵，不受清除或還原紀錄影響
+const MODES=[['auto','跟隨系統'],['light','淺色'],['dark','深色']],mode=()=>document.documentElement.dataset.mode||'auto';
+function setMode(m){if(m==='auto')delete document.documentElement.dataset.mode;else document.documentElement.dataset.mode=m;try{m==='auto'?localStorage.removeItem('ortho-mode'):localStorage.setItem('ortho-mode',m)}catch(e){}render();lookAsk();$('#mode-'+m).focus()}
+function lookAsk(){const h=`<h2 class="text-xl font-extrabold">外觀</h2><div role="group" aria-label="外觀" class="mt-4 space-y-3">${MODES.map(([k,x])=>`<button id="mode-${k}" data-mode="${k}" aria-pressed="${mode()===k}" class="min-h-[56px] w-full rounded-xl border-2 text-lg font-bold ${mode()===k?'border-brand bg-brand text-white':'border-line bg-card active:bg-line'}">${x}</button>`).join('')}</div><button id="close" class="${sub} mt-5">完成</button>`;dlg.open?dlg.innerHTML=h:ask(h)}
 const blank=()=>({st:{},wrong:[],last:{},ses:null,sub:'ue'});
 const tag=c=>BOOK[c.b][0]+' Ch '+c.n;
 const none=()=>[null,null,null,null];
@@ -74225,7 +74254,8 @@ function arm(){
 function home(){
   const t=total(Q.map(q=>q.id)), w=D.wrong.length, s=D.ses, L=CH.filter(c=>c.s===D.sub);
   return `<header class="bg-brand px-5 pb-5 pt-6 text-white">
-   <h1 tabindex="-1" class="text-[32px] font-extrabold leading-tight outline-none">骨專模擬考</h1>
+   <div class="flex items-center justify-between gap-3"><h1 tabindex="-1" class="text-[32px] font-extrabold leading-tight outline-none">骨專模擬考</h1>
+    <button id="look" class="flex min-h-[48px] shrink-0 items-center gap-2 rounded-xl border-2 border-white/60 px-3 text-base font-bold active:bg-white/20"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.8 8.8 0 0 1 9.4 3.5a.7.7 0 0 0-.9-.9 9.8 9.8 0 1 0 12.9 12.9.7.7 0 0 0-.9-.9Z"/></svg>${MODES.find(m=>m[0]===mode())[1]}</button></div>
    <p class="mt-1 text-base text-white/90">依 Rockwood Adults 10、Children 10、OKU 15、Campbell 15 與 Biomechanics 5 出題</p>
    <dl class="mt-3 grid grid-cols-3 gap-3">${[['四項全對',t[0]?pct(t[1],t[0])+'%':'–'],['選項答對率',t[0]?pct(t[3],t[0]*4)+'%':'–'],['待重練',w+' 題']].map(([a,b])=>`<div><dt class="text-[15px] text-white/90">${a}</dt><dd class="text-2xl font-extrabold tabular-nums">${b}</dd></div>`).join('')}</dl>
   </header>
@@ -74310,11 +74340,12 @@ function ask(html){dlg.innerHTML=html;dlg.showModal()}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.k!==undefined)return pick(+b.dataset.k,+b.dataset.v,b.id);
+  if(b.dataset.mode)return setMode(b.dataset.mode);
   if(b.dataset.sub){D.sub=b.dataset.sub;save();render();return $('#'+b.id).focus({preventScroll:true})}
   if(b.dataset.ch){const m=+b.dataset.ch;return startAsk(m)}
   ({resume:()=>go('quiz'),wrong:()=>startAsk('wrong'),mix:()=>startAsk('mix'),exit:()=>go('home'),next,check,home:()=>go('home'),
     again:()=>start('wrong',shuffle(result.ids.filter((id,i)=>hits(id,result.ans[i])<4))),redo:()=>start(result.mode),
-    close:()=>dlg.close(),
+    close:()=>dlg.close(),look:lookAsk,
     reset:()=>ask(`<h2 class="text-xl font-extrabold">清除所有紀錄？</h2><p class="mt-2">答對率、錯題與未完成的測驗都會刪除，無法復原。</p><div class="mt-5 grid grid-cols-2 gap-3"><button id="close" class="${sub}">取消</button><button id="wipe" class="${btn} bg-bad text-onmark">清除</button></div>`),
     wipe:()=>{D=blank();save();dlg.close();go('home')},
     backup:()=>ask(`<h2 class="text-xl font-extrabold">備份與還原</h2><p class="mt-2">複製備份碼並存到備忘錄。還原時貼上備份碼，會取代目前紀錄。</p><button id="copy" class="${main} mt-4">複製備份碼</button><label for="code" class="mt-5 block font-bold">貼上備份碼</label><textarea id="code" rows="3" autocapitalize="off" autocorrect="off" spellcheck="false" class="mt-1 w-full rounded-xl border-2 border-line bg-paper p-3 text-base"></textarea><p id="msg" class="min-h-[28px] text-base font-bold" role="status"></p><div class="mt-2 grid grid-cols-2 gap-3"><button id="close" class="${sub}">關閉</button><button id="restore" class="${sub}">還原</button></div>`),
