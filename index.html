@@ -598,6 +598,10 @@ video {
   margin-left: -0.5rem;
 }
 
+.-mr-2 {
+  margin-right: -0.5rem;
+}
+
 .mb-3 {
   margin-bottom: 0.75rem;
 }
@@ -706,12 +710,24 @@ video {
   scroll-margin-top: 6rem;
 }
 
+.scroll-mt-4 {
+  scroll-margin-top: 1rem;
+}
+
 .grid-cols-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .grid-cols-3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-cols-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
 }
 
 .items-start {
@@ -736,6 +752,11 @@ video {
 
 .gap-3 {
   gap: 0.75rem;
+}
+
+.gap-x-4 {
+  -moz-column-gap: 1rem;
+       column-gap: 1rem;
 }
 
 .space-y-2 > :not([hidden]) ~ :not([hidden]) {
@@ -818,6 +839,10 @@ video {
 
 .border-t-2 {
   border-top-width: 2px;
+}
+
+.border-accent {
+  border-color: var(--accent);
 }
 
 .border-bad {
@@ -925,9 +950,19 @@ video {
   padding-right: 1.25rem;
 }
 
+.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
 .py-3 {
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
+}
+
+.py-7 {
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
 }
 
 .pb-10 {
@@ -944,6 +979,10 @@ video {
 
 .pb-5 {
   padding-bottom: 1.25rem;
+}
+
+.pb-56 {
+  padding-bottom: 14rem;
 }
 
 .pb-6 {
@@ -1103,6 +1142,10 @@ video {
   text-decoration-line: underline;
 }
 
+.underline-offset-4 {
+  text-underline-offset: 4px;
+}
+
 .antialiased {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -1196,11 +1239,16 @@ button{
   color: var(--dim);
 }
 
+.disabled\:opacity-40:disabled {
+  opacity: 0.4;
+}
+
 /* 全螢幕時避開瀏海與底部橫條；上方狀態列一律用品牌藍底，白字才看得清楚 */
 body{padding-top:env(safe-area-inset-top)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top);background:var(--brand);z-index:20}
 body:has(header.sticky)::before{background:light-dark(#2440d8,#0d0f1a)}
 header.sticky{top:env(safe-area-inset-top)}
+[id^=xq-]{scroll-margin-top:calc(1rem + env(safe-area-inset-top))}
 #exp{scroll-margin-top:calc(6rem + env(safe-area-inset-top))}
 .fixed.bottom-0{padding-bottom:max(1.5rem,env(safe-area-inset-bottom))}
 </style>
@@ -1388,26 +1436,7 @@ const CH=[
 {"id":3017,"name":"人工關節置換","en":"Biomechanics of Arthroplasty","joint":"臨床應用","n":17,"b":"BM","s":"bm"},
 {"id":3018,"name":"步態","en":"Biomechanics of Gait","joint":"臨床應用","n":18,"b":"BM","s":"bm"},
 {"id":3019,"name":"傳統姿勢：深蹲、瑜伽與舞蹈","en":"Biomechanics of Indigenous Postures","joint":"臨床應用","n":19,"b":"BM","s":"bm"},
-{"id":6001,"name":"骨科通論","en":"","joint":"義大醫院","n":1,"b":"EDA","s":"ex"},
-{"id":6002,"name":"生物力學","en":"","joint":"義大醫院","n":2,"b":"EDA","s":"ex"},
-{"id":6003,"name":"脊椎通論","en":"","joint":"義大醫院","n":3,"b":"EDA","s":"ex"},
-{"id":6004,"name":"脊椎頸椎","en":"","joint":"義大醫院","n":4,"b":"EDA","s":"ex"},
-{"id":6005,"name":"脊椎胸腰椎","en":"","joint":"義大醫院","n":5,"b":"EDA","s":"ex"},
-{"id":6006,"name":"Joint Reconstruction","en":"","joint":"義大醫院","n":6,"b":"EDA","s":"ex"},
-{"id":6007,"name":"關重下肢","en":"","joint":"義大醫院","n":7,"b":"EDA","s":"ex"},
-{"id":6008,"name":"運動上肢","en":"","joint":"義大醫院","n":8,"b":"EDA","s":"ex"},
-{"id":6009,"name":"運動下肢","en":"","joint":"義大醫院","n":9,"b":"EDA","s":"ex"},
-{"id":6010,"name":"骨創通論","en":"","joint":"義大醫院","n":10,"b":"EDA","s":"ex"},
-{"id":6011,"name":"骨創上肢","en":"","joint":"義大醫院","n":11,"b":"EDA","s":"ex"},
-{"id":6012,"name":"骨創下肢","en":"","joint":"義大醫院","n":12,"b":"EDA","s":"ex"},
-{"id":6013,"name":"手外（含 Hand & Wrist）","en":"","joint":"義大醫院","n":13,"b":"EDA","s":"ex"},
-{"id":6014,"name":"足踝","en":"","joint":"義大醫院","n":14,"b":"EDA","s":"ex"},
-{"id":6015,"name":"兒骨疾患","en":"","joint":"義大醫院","n":15,"b":"EDA","s":"ex"},
-{"id":6016,"name":"兒骨創傷","en":"","joint":"義大醫院","n":16,"b":"EDA","s":"ex"},
-{"id":6017,"name":"骨病","en":"","joint":"義大醫院","n":17,"b":"EDA","s":"ex"},
-{"id":6018,"name":"腫瘤良性","en":"","joint":"義大醫院","n":18,"b":"EDA","s":"ex"},
-{"id":6019,"name":"腫瘤轉移","en":"","joint":"義大醫院","n":19,"b":"EDA","s":"ex"},
-{"id":6020,"name":"腫瘤惡性","en":"","joint":"義大醫院","n":20,"b":"EDA","s":"ex"}
+{"id":6100,"name":"義大醫院","en":"","joint":"","n":1,"b":"EX","s":"ex"}
 ];
 /* 複選題：每個選項都要各自判斷 ○ 或 ✕。
    o 的每一列為 [1 正確 / 0 錯誤, 選項, 理由, 1 = 重點考點]。r 為 [段落, 頁次]：Rockwood 用單章 PDF 頁次，OKU 用書本頁碼。畫面會隨機排列選項。 */
@@ -74213,7 +74242,7 @@ const Q=[
  },
  {
   "id": "6001-001",
-  "c": 6001,
+  "c": 6100,
   "t": "第 1 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74247,7 +74276,7 @@ const Q=[
  },
  {
   "id": "6001-002",
-  "c": 6001,
+  "c": 6100,
   "t": "第 2 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74281,7 +74310,7 @@ const Q=[
  },
  {
   "id": "6001-003",
-  "c": 6001,
+  "c": 6100,
   "t": "第 3 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74315,7 +74344,7 @@ const Q=[
  },
  {
   "id": "6001-004",
-  "c": 6001,
+  "c": 6100,
   "t": "第 4 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74349,7 +74378,7 @@ const Q=[
  },
  {
   "id": "6001-005",
-  "c": 6001,
+  "c": 6100,
   "t": "第 5 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74383,7 +74412,7 @@ const Q=[
  },
  {
   "id": "6001-006",
-  "c": 6001,
+  "c": 6100,
   "t": "第 6 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74417,7 +74446,7 @@ const Q=[
  },
  {
   "id": "6001-007",
-  "c": 6001,
+  "c": 6100,
   "t": "第 7 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74451,7 +74480,7 @@ const Q=[
  },
  {
   "id": "6001-008",
-  "c": 6001,
+  "c": 6100,
   "t": "第 8 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74485,7 +74514,7 @@ const Q=[
  },
  {
   "id": "6001-009",
-  "c": 6001,
+  "c": 6100,
   "t": "第 9 題",
   "s": "",
   "q": "下列敘述何者正確？(Campbell)",
@@ -74519,7 +74548,7 @@ const Q=[
  },
  {
   "id": "6002-010",
-  "c": 6002,
+  "c": 6100,
   "t": "第 10 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74553,7 +74582,7 @@ const Q=[
  },
  {
   "id": "6002-011",
-  "c": 6002,
+  "c": 6100,
   "t": "第 11 題",
   "s": "",
   "q": "下列敘述何者正確？(顯微Campbell 63)",
@@ -74590,7 +74619,7 @@ const Q=[
  },
  {
   "id": "6003-012",
-  "c": 6003,
+  "c": 6100,
   "t": "第 12 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74624,7 +74653,7 @@ const Q=[
  },
  {
   "id": "6003-013",
-  "c": 6003,
+  "c": 6100,
   "t": "第 13 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74658,7 +74687,7 @@ const Q=[
  },
  {
   "id": "6003-014",
-  "c": 6003,
+  "c": 6100,
   "t": "第 14 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74692,7 +74721,7 @@ const Q=[
  },
  {
   "id": "6003-015",
-  "c": 6003,
+  "c": 6100,
   "t": "第 15 題",
   "s": "",
   "q": "下列敘述何者正確？(脊椎通論Lovell and Winter’s Pediatric 16)",
@@ -74726,7 +74755,7 @@ const Q=[
  },
  {
   "id": "6004-016",
-  "c": 6004,
+  "c": 6100,
   "t": "第 16 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74760,7 +74789,7 @@ const Q=[
  },
  {
   "id": "6004-017",
-  "c": 6004,
+  "c": 6100,
   "t": "第 17 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74794,7 +74823,7 @@ const Q=[
  },
  {
   "id": "6004-018",
-  "c": 6004,
+  "c": 6100,
   "t": "第 18 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74834,7 +74863,7 @@ const Q=[
  },
  {
   "id": "6005-019",
-  "c": 6005,
+  "c": 6100,
   "t": "第 19 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74868,7 +74897,7 @@ const Q=[
  },
  {
   "id": "6005-020",
-  "c": 6005,
+  "c": 6100,
   "t": "第 20 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74902,7 +74931,7 @@ const Q=[
  },
  {
   "id": "6005-021",
-  "c": 6005,
+  "c": 6100,
   "t": "第 21 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74936,7 +74965,7 @@ const Q=[
  },
  {
   "id": "6005-022",
-  "c": 6005,
+  "c": 6100,
   "t": "第 22 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -74970,7 +74999,7 @@ const Q=[
  },
  {
   "id": "6005-023",
-  "c": 6005,
+  "c": 6100,
   "t": "第 23 題",
   "s": "",
   "q": "下列敘述何者正確？(脊椎胸腰椎Campbell 39, 40, 41, 44)",
@@ -75013,7 +75042,7 @@ const Q=[
  },
  {
   "id": "6005-024",
-  "c": 6005,
+  "c": 6100,
   "t": "第 24 題",
   "s": "",
   "q": "下列敘述何者正確？(脊椎胸腰椎Rockwood Adults 49)",
@@ -75047,7 +75076,7 @@ const Q=[
  },
  {
   "id": "6006-025",
-  "c": 6006,
+  "c": 6100,
   "t": "第 25 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75081,7 +75110,7 @@ const Q=[
  },
  {
   "id": "6006-026",
-  "c": 6006,
+  "c": 6100,
   "t": "第 26 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75115,7 +75144,7 @@ const Q=[
  },
  {
   "id": "6006-027",
-  "c": 6006,
+  "c": 6100,
   "t": "第 27 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75149,7 +75178,7 @@ const Q=[
  },
  {
   "id": "6006-028",
-  "c": 6006,
+  "c": 6100,
   "t": "第 28 題",
   "s": "",
   "q": "下列敘述何者正確？(Campbell 12, 13)",
@@ -75183,7 +75212,7 @@ const Q=[
  },
  {
   "id": "6007-029",
-  "c": 6007,
+  "c": 6100,
   "t": "第 29 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75217,7 +75246,7 @@ const Q=[
  },
  {
   "id": "6007-030",
-  "c": 6007,
+  "c": 6100,
   "t": "第 30 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75251,7 +75280,7 @@ const Q=[
  },
  {
   "id": "6007-031",
-  "c": 6007,
+  "c": 6100,
   "t": "第 31 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75285,7 +75314,7 @@ const Q=[
  },
  {
   "id": "6007-032",
-  "c": 6007,
+  "c": 6100,
   "t": "第 32 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75319,7 +75348,7 @@ const Q=[
  },
  {
   "id": "6007-033",
-  "c": 6007,
+  "c": 6100,
   "t": "第 33 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75353,7 +75382,7 @@ const Q=[
  },
  {
   "id": "6007-034",
-  "c": 6007,
+  "c": 6100,
   "t": "第 34 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75387,7 +75416,7 @@ const Q=[
  },
  {
   "id": "6007-035",
-  "c": 6007,
+  "c": 6100,
   "t": "第 35 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75421,7 +75450,7 @@ const Q=[
  },
  {
   "id": "6008-036",
-  "c": 6008,
+  "c": 6100,
   "t": "第 36 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75456,7 +75485,7 @@ const Q=[
  },
  {
   "id": "6008-037",
-  "c": 6008,
+  "c": 6100,
   "t": "第 37 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75490,7 +75519,7 @@ const Q=[
  },
  {
   "id": "6008-038",
-  "c": 6008,
+  "c": 6100,
   "t": "第 38 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75524,7 +75553,7 @@ const Q=[
  },
  {
   "id": "6008-039",
-  "c": 6008,
+  "c": 6100,
   "t": "第 39 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75558,7 +75587,7 @@ const Q=[
  },
  {
   "id": "6008-040",
-  "c": 6008,
+  "c": 6100,
   "t": "第 40 題",
   "s": "",
   "q": "下列敘述何者正確？(運動上肢Campbell 46, 47, 48, 49, 52)",
@@ -75592,7 +75621,7 @@ const Q=[
  },
  {
   "id": "6008-041",
-  "c": 6008,
+  "c": 6100,
   "t": "第 41 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75632,7 +75661,7 @@ const Q=[
  },
  {
   "id": "6009-042",
-  "c": 6009,
+  "c": 6100,
   "t": "第 42 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75666,7 +75695,7 @@ const Q=[
  },
  {
   "id": "6009-043",
-  "c": 6009,
+  "c": 6100,
   "t": "第 43 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75701,7 +75730,7 @@ const Q=[
  },
  {
   "id": "6009-044",
-  "c": 6009,
+  "c": 6100,
   "t": "第 44 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75735,7 +75764,7 @@ const Q=[
  },
  {
   "id": "6009-045",
-  "c": 6009,
+  "c": 6100,
   "t": "第 45 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75769,7 +75798,7 @@ const Q=[
  },
  {
   "id": "6009-046",
-  "c": 6009,
+  "c": 6100,
   "t": "第 46 題",
   "s": "",
   "q": "下列敘述何者正確？(Campbell 45, 47, 48, 50, 51)",
@@ -75803,7 +75832,7 @@ const Q=[
  },
  {
   "id": "6010-047",
-  "c": 6010,
+  "c": 6100,
   "t": "第 47 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75838,7 +75867,7 @@ const Q=[
  },
  {
   "id": "6010-048",
-  "c": 6010,
+  "c": 6100,
   "t": "第 48 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75872,7 +75901,7 @@ const Q=[
  },
  {
   "id": "6010-049",
-  "c": 6010,
+  "c": 6100,
   "t": "第 49 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -75906,7 +75935,7 @@ const Q=[
  },
  {
   "id": "6010-050",
-  "c": 6010,
+  "c": 6100,
   "t": "第 50 題",
   "s": "",
   "q": "下列敘述何者正確？(Rockwood Adults 17, 24, 25, 30, 31)",
@@ -75948,7 +75977,7 @@ const Q=[
  },
  {
   "id": "6010-051",
-  "c": 6010,
+  "c": 6100,
   "t": "第 51 題",
   "s": "",
   "q": "下列敘述何者正確？(骨創通論Biomechanics 16)",
@@ -75982,7 +76011,7 @@ const Q=[
  },
  {
   "id": "6011-052",
-  "c": 6011,
+  "c": 6100,
   "t": "第 52 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76016,7 +76045,7 @@ const Q=[
  },
  {
   "id": "6011-053",
-  "c": 6011,
+  "c": 6100,
   "t": "第 53 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76050,7 +76079,7 @@ const Q=[
  },
  {
   "id": "6011-054",
-  "c": 6011,
+  "c": 6100,
   "t": "第 54 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76084,7 +76113,7 @@ const Q=[
  },
  {
   "id": "6011-055",
-  "c": 6011,
+  "c": 6100,
   "t": "第 55 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76118,7 +76147,7 @@ const Q=[
  },
  {
   "id": "6011-056",
-  "c": 6011,
+  "c": 6100,
   "t": "第 56 題",
   "s": "",
   "q": "下列敘述何者正確？(骨創上肢Rockwood Adults 33, 34, 36~43)",
@@ -76155,7 +76184,7 @@ const Q=[
  },
  {
   "id": "6011-057",
-  "c": 6011,
+  "c": 6100,
   "t": "第 57 題",
   "s": "",
   "q": "下列敘述何者正確？(骨創上肢Surgical Exposures 1, 3)",
@@ -76189,7 +76218,7 @@ const Q=[
  },
  {
   "id": "6012-058",
-  "c": 6012,
+  "c": 6100,
   "t": "第 58 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76223,7 +76252,7 @@ const Q=[
  },
  {
   "id": "6012-059",
-  "c": 6012,
+  "c": 6100,
   "t": "第 59 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76257,7 +76286,7 @@ const Q=[
  },
  {
   "id": "6012-060",
-  "c": 6012,
+  "c": 6100,
   "t": "第 60 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76291,7 +76320,7 @@ const Q=[
  },
  {
   "id": "6012-061",
-  "c": 6012,
+  "c": 6100,
   "t": "第 61 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76325,7 +76354,7 @@ const Q=[
  },
  {
   "id": "6012-062",
-  "c": 6012,
+  "c": 6100,
   "t": "第 62 題",
   "s": "",
   "q": "下列敘述何者正確？(骨創下肢Rockwood Adults 50~63)",
@@ -76359,7 +76388,7 @@ const Q=[
  },
  {
   "id": "6012-063",
-  "c": 6012,
+  "c": 6100,
   "t": "第 63 題",
   "s": "",
   "q": "下列敘述何者正確？(Surgical Exposures 8, 10, 12)",
@@ -76393,7 +76422,7 @@ const Q=[
  },
  {
   "id": "6013-064",
-  "c": 6013,
+  "c": 6100,
   "t": "第 64 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76427,7 +76456,7 @@ const Q=[
  },
  {
   "id": "6013-065",
-  "c": 6013,
+  "c": 6100,
   "t": "第 65 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76461,7 +76490,7 @@ const Q=[
  },
  {
   "id": "6013-066",
-  "c": 6013,
+  "c": 6100,
   "t": "第 66 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76495,7 +76524,7 @@ const Q=[
  },
  {
   "id": "6013-067",
-  "c": 6013,
+  "c": 6100,
   "t": "第 67 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76529,7 +76558,7 @@ const Q=[
  },
  {
   "id": "6013-068",
-  "c": 6013,
+  "c": 6100,
   "t": "第 68 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76563,7 +76592,7 @@ const Q=[
  },
  {
   "id": "6013-069",
-  "c": 6013,
+  "c": 6100,
   "t": "第 69 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76600,7 +76629,7 @@ const Q=[
  },
  {
   "id": "6013-070",
-  "c": 6013,
+  "c": 6100,
   "t": "第 70 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76640,7 +76669,7 @@ const Q=[
  },
  {
   "id": "6014-071",
-  "c": 6014,
+  "c": 6100,
   "t": "第 71 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76674,7 +76703,7 @@ const Q=[
  },
  {
   "id": "6014-072",
-  "c": 6014,
+  "c": 6100,
   "t": "第 72 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76708,7 +76737,7 @@ const Q=[
  },
  {
   "id": "6014-073",
-  "c": 6014,
+  "c": 6100,
   "t": "第 73 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76742,7 +76771,7 @@ const Q=[
  },
  {
   "id": "6014-074",
-  "c": 6014,
+  "c": 6100,
   "t": "第 74 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76777,7 +76806,7 @@ const Q=[
  },
  {
   "id": "6014-075",
-  "c": 6014,
+  "c": 6100,
   "t": "第 75 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76811,7 +76840,7 @@ const Q=[
  },
  {
   "id": "6014-076",
-  "c": 6014,
+  "c": 6100,
   "t": "第 76 題",
   "s": "",
   "q": "下列敘述何者正確？(Rockwood Adults)",
@@ -76845,7 +76874,7 @@ const Q=[
  },
  {
   "id": "6014-077",
-  "c": 6014,
+  "c": 6100,
   "t": "第 77 題",
   "s": "",
   "q": "下列敘述何者正確？(足踝Campbell 10, 11)",
@@ -76882,7 +76911,7 @@ const Q=[
  },
  {
   "id": "6015-078",
-  "c": 6015,
+  "c": 6100,
   "t": "第 78 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76916,7 +76945,7 @@ const Q=[
  },
  {
   "id": "6015-079",
-  "c": 6015,
+  "c": 6100,
   "t": "第 79 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76951,7 +76980,7 @@ const Q=[
  },
  {
   "id": "6015-080",
-  "c": 6015,
+  "c": 6100,
   "t": "第 80 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -76985,7 +77014,7 @@ const Q=[
  },
  {
   "id": "6015-081",
-  "c": 6015,
+  "c": 6100,
   "t": "第 81 題",
   "s": "",
   "q": "下列敘述何者正確？(Lovell and Winter’s Pediatric 9, 10, 11, 12, 14, 15)",
@@ -77019,7 +77048,7 @@ const Q=[
  },
  {
   "id": "6016-082",
-  "c": 6016,
+  "c": 6100,
   "t": "第 82 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -77053,7 +77082,7 @@ const Q=[
  },
  {
   "id": "6016-083",
-  "c": 6016,
+  "c": 6100,
   "t": "第 83 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -77087,7 +77116,7 @@ const Q=[
  },
  {
   "id": "6016-084",
-  "c": 6016,
+  "c": 6100,
   "t": "第 84 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -77121,7 +77150,7 @@ const Q=[
  },
  {
   "id": "6016-085",
-  "c": 6016,
+  "c": 6100,
   "t": "第 85 題",
   "s": "",
   "q": "下列敘述何者正確？(Rockwood Children 4)",
@@ -77155,7 +77184,7 @@ const Q=[
  },
  {
   "id": "6016-086",
-  "c": 6016,
+  "c": 6100,
   "t": "第 86 題",
   "s": "",
   "q": "下列敘述何者正確？(Rockwood Children 7)",
@@ -77189,7 +77218,7 @@ const Q=[
  },
  {
   "id": "6016-087",
-  "c": 6016,
+  "c": 6100,
   "t": "第 87 題",
   "s": "",
   "q": "下列敘述何者正確？(Rockwood Children 26, 27, 29)",
@@ -77223,7 +77252,7 @@ const Q=[
  },
  {
   "id": "6017-088",
-  "c": 6017,
+  "c": 6100,
   "t": "第 88 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -77257,7 +77286,7 @@ const Q=[
  },
  {
   "id": "6017-089",
-  "c": 6017,
+  "c": 6100,
   "t": "第 89 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -77291,7 +77320,7 @@ const Q=[
  },
  {
   "id": "6017-090",
-  "c": 6017,
+  "c": 6100,
   "t": "第 90 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -77325,7 +77354,7 @@ const Q=[
  },
  {
   "id": "6017-091",
-  "c": 6017,
+  "c": 6100,
   "t": "第 91 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -77365,7 +77394,7 @@ const Q=[
  },
  {
   "id": "6018-092",
-  "c": 6018,
+  "c": 6100,
   "t": "第 92 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -77399,7 +77428,7 @@ const Q=[
  },
  {
   "id": "6018-093",
-  "c": 6018,
+  "c": 6100,
   "t": "第 93 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -77432,42 +77461,8 @@ const Q=[
   "sec": "腫瘤良性79, 82"
  },
  {
-  "id": "6018-095",
-  "c": 6018,
-  "t": "第 95 題",
-  "s": "",
-  "q": "下列敘述何者正確？",
-  "o": [
-   [
-    0,
-    "考慮內生軟骨瘤(Enchondroma)時，需要排除低度惡性軟骨肉瘤(Chondrosarcoma)。在手部，足部以及長骨的X光中為骨髓腔內病灶具有爆米花礦化，用以描述內生軟骨瘤的環弧狀放射特徵(Ring and arc radiodensities)。",
-    "The main diagnosis to rule out when considering enchondromas is a low-grade chondrosarcoma. In the long bones, enchondromas appear on plain radiographs as intramedullary lesions that demonstrate the so-called popcorn mineralization pattern used to describe the ring and arc radiodensities that are characteristic of enchondromas. In the hands and feet, enchondromas are often completely radiolucent and may expand the involved bone and thin the surrounding cortex, findings that are distinct from tumors in long bones.",
-    0
-   ],
-   [
-    0,
-    "骨軟骨瘤(Osteochondroma)是第二常見的骨腫瘤，有時被稱為骨贅(Exostosis)，從病灶處干骺端(Metaphysis)突出，並與下方骨的皮質和髓腔相連，也會有軟骨帽(Cartilage cap)的存在",
-    "Osteochondromas are the most common bone tumor and account for 20% to 50% of all benign bone tumors. These tumors, which are sometimes referred to as exostosis, project out from the metaphysis of the involved bone. They are in continuity with the cortex and medullary canal of the underlying bone. This finding, along with the presence of a cartilage cap, is pathognomonic and diagnostic of osteochondromas",
-    0
-   ],
-   [
-    1,
-    "軟骨母細胞瘤(Chondroblastoma)是一種罕見，發生於青少年的腫瘤，由未成熟軟骨細胞組成，內部礦化程度和軟骨基質含量不一。原發腫瘤內可能出現繼發性動脈瘤樣骨囊腫(ABC)，近期有軟骨母細胞瘤轉移至肺部或其他骨骼的病例報告",
-    "Chondroblastomas are rare tumors that primarily affect adolescents. These tumors comprise immature cartilage cells with a varying degree of internal mineralization and cartilage matrix. Chondroblastomas will usually have a relatively large area of surrounding edema seen as diffuse high signal on T2-weighted MRI, and secondary ABCs may be noted inside the primary tumor. However, historical and recent case reports of metastasis to the lungs or other bones exist.",
-    0
-   ],
-   [
-    1,
-    "軟骨粘液樣纖維瘤(Chondromyxoid fibroma)是最罕見的良性骨腫瘤，多見於青少年和青年，男女比(2:1)，最常見於脛骨近端幹骺端，再來是股骨遠端、足部管狀骨和骨盆。X光顯示偏心性，邊界清晰。皮質骨常缺失，但腫瘤的其餘邊界呈現硬化性改變。",
-    "Chondromyxoid fibroma (CMF) is thought to be the rarest benign bone tumor with one report estimating its incidence to be 3.7 per 107 person-years. It occurs in adolescents and young adults and affects males more than females (2:1). The proximal metaphyseal portion of the tibia is the most common location with the distal femur, tubular foot bones, and pelvis being other common sites. Other reported locations included the mandible, calvarium, and sternum. On radiographs, CMF is eccentrically located and well marginated. Cortical bone loss is common; however, the remaining border of the tumor exhibits a sclerotic border",
-    0
-   ]
-  ],
-  "sec": "腫瘤良性"
- },
- {
   "id": "6019-094",
-  "c": 6019,
+  "c": 6100,
   "t": "第 94 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -77501,8 +77496,42 @@ const Q=[
   "n": "D 與原檔說明大致相同，差別可能在說明要求「沒有遠端病灶」才考慮短釘，選項沒有寫。"
  },
  {
+  "id": "6018-095",
+  "c": 6100,
+  "t": "第 95 題",
+  "s": "",
+  "q": "下列敘述何者正確？",
+  "o": [
+   [
+    0,
+    "考慮內生軟骨瘤(Enchondroma)時，需要排除低度惡性軟骨肉瘤(Chondrosarcoma)。在手部，足部以及長骨的X光中為骨髓腔內病灶具有爆米花礦化，用以描述內生軟骨瘤的環弧狀放射特徵(Ring and arc radiodensities)。",
+    "The main diagnosis to rule out when considering enchondromas is a low-grade chondrosarcoma. In the long bones, enchondromas appear on plain radiographs as intramedullary lesions that demonstrate the so-called popcorn mineralization pattern used to describe the ring and arc radiodensities that are characteristic of enchondromas. In the hands and feet, enchondromas are often completely radiolucent and may expand the involved bone and thin the surrounding cortex, findings that are distinct from tumors in long bones.",
+    0
+   ],
+   [
+    0,
+    "骨軟骨瘤(Osteochondroma)是第二常見的骨腫瘤，有時被稱為骨贅(Exostosis)，從病灶處干骺端(Metaphysis)突出，並與下方骨的皮質和髓腔相連，也會有軟骨帽(Cartilage cap)的存在",
+    "Osteochondromas are the most common bone tumor and account for 20% to 50% of all benign bone tumors. These tumors, which are sometimes referred to as exostosis, project out from the metaphysis of the involved bone. They are in continuity with the cortex and medullary canal of the underlying bone. This finding, along with the presence of a cartilage cap, is pathognomonic and diagnostic of osteochondromas",
+    0
+   ],
+   [
+    1,
+    "軟骨母細胞瘤(Chondroblastoma)是一種罕見，發生於青少年的腫瘤，由未成熟軟骨細胞組成，內部礦化程度和軟骨基質含量不一。原發腫瘤內可能出現繼發性動脈瘤樣骨囊腫(ABC)，近期有軟骨母細胞瘤轉移至肺部或其他骨骼的病例報告",
+    "Chondroblastomas are rare tumors that primarily affect adolescents. These tumors comprise immature cartilage cells with a varying degree of internal mineralization and cartilage matrix. Chondroblastomas will usually have a relatively large area of surrounding edema seen as diffuse high signal on T2-weighted MRI, and secondary ABCs may be noted inside the primary tumor. However, historical and recent case reports of metastasis to the lungs or other bones exist.",
+    0
+   ],
+   [
+    1,
+    "軟骨粘液樣纖維瘤(Chondromyxoid fibroma)是最罕見的良性骨腫瘤，多見於青少年和青年，男女比(2:1)，最常見於脛骨近端幹骺端，再來是股骨遠端、足部管狀骨和骨盆。X光顯示偏心性，邊界清晰。皮質骨常缺失，但腫瘤的其餘邊界呈現硬化性改變。",
+    "Chondromyxoid fibroma (CMF) is thought to be the rarest benign bone tumor with one report estimating its incidence to be 3.7 per 107 person-years. It occurs in adolescents and young adults and affects males more than females (2:1). The proximal metaphyseal portion of the tibia is the most common location with the distal femur, tubular foot bones, and pelvis being other common sites. Other reported locations included the mandible, calvarium, and sternum. On radiographs, CMF is eccentrically located and well marginated. Cortical bone loss is common; however, the remaining border of the tumor exhibits a sclerotic border",
+    0
+   ]
+  ],
+  "sec": "腫瘤良性"
+ },
+ {
   "id": "6020-096",
-  "c": 6020,
+  "c": 6100,
   "t": "第 96 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -77537,7 +77566,7 @@ const Q=[
  },
  {
   "id": "6020-097",
-  "c": 6020,
+  "c": 6100,
   "t": "第 97 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -77571,7 +77600,7 @@ const Q=[
  },
  {
   "id": "6020-098",
-  "c": 6020,
+  "c": 6100,
   "t": "第 98 題",
   "s": "",
   "q": "下列敘述何者正確？(腫瘤惡性Campbell 27, 28)",
@@ -77605,7 +77634,7 @@ const Q=[
  },
  {
   "id": "6020-099",
-  "c": 6020,
+  "c": 6100,
   "t": "第 99 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -77639,7 +77668,7 @@ const Q=[
  },
  {
   "id": "6020-100",
-  "c": 6020,
+  "c": 6100,
   "t": "第 100 題",
   "s": "",
   "q": "下列敘述何者正確？",
@@ -77681,16 +77710,17 @@ const app=$('#app'), dlg=$('#dlg'), L='ABCD';
 // st: 每題 [作答次數, 四項全對次數, 答對選項數]；wrong: 錯題本；last: 各章最近一次成績 [全對題數, 題數]
 // ses: 進行中的測驗。ans 每題為四個 0/1（依 data 的選項順序），dr 是目前這題尚未送出的判斷
 // sub: 首頁目前選的科別
-const SUB=[['gt','General Topics'],['bs','基礎與轉譯'],['bm','生物力學'],['tr','創傷'],['ue','上肢骨折'],['le','下肢骨折'],['se','肩與肘'],['hw','手與腕'],['hk','髖與膝'],['fa','足踝'],['sp','脊椎'],['pd','兒童骨科'],['tu','腫瘤'],['ex','模考題庫']], BOOK={RW:['Rockwood','Rockwood Adults 10e'],RWF:['Rockwood','Rockwood Adults 10e'],RWC:['RW Children','Rockwood and Wilkins’ Fractures in Children 10e'],BM:['Biomechanics','Basic Biomechanics of the Musculoskeletal System 5e'],OKU:['OKU','Orthopaedic Knowledge Update 15'],CB:['Campbell','Campbell’s Operative Orthopaedics 15e'],EDA:['義大醫院','義大醫院考題']};
+// ex: 進行中的模擬考 {章 id: {a: {題目 id: 四個 0/1/null}, i 目前題, open 是否停在作答畫面}}；res: 最近一次交卷 {章 id: {a, at}}
+const SUB=[['gt','General Topics'],['bs','基礎與轉譯'],['bm','生物力學'],['tr','創傷'],['ue','上肢骨折'],['le','下肢骨折'],['se','肩與肘'],['hw','手與腕'],['hk','髖與膝'],['fa','足踝'],['sp','脊椎'],['pd','兒童骨科'],['tu','腫瘤'],['ex','模考題庫']], BOOK={RW:['Rockwood','Rockwood Adults 10e'],RWF:['Rockwood','Rockwood Adults 10e'],RWC:['RW Children','Rockwood and Wilkins’ Fractures in Children 10e'],BM:['Biomechanics','Basic Biomechanics of the Musculoskeletal System 5e'],OKU:['OKU','Orthopaedic Knowledge Update 15'],CB:['Campbell','Campbell’s Operative Orthopaedics 15e'],EX:['模考','醫院模擬考題']};
 // 外觀：存在獨立的鍵，不受清除或還原紀錄影響
 const MODES=[['auto','跟隨系統'],['light','淺色'],['dark','深色']],mode=()=>document.documentElement.dataset.mode||'auto';
 function setMode(m){if(m==='auto')delete document.documentElement.dataset.mode;else document.documentElement.dataset.mode=m;try{m==='auto'?localStorage.removeItem('ortho-mode'):localStorage.setItem('ortho-mode',m)}catch(e){}render();lookAsk();$('#mode-'+m).focus()}
 function lookAsk(){const h=`<h2 class="text-xl font-extrabold">外觀</h2><div role="group" aria-label="外觀" class="mt-4 space-y-3">${MODES.map(([k,x])=>`<button id="mode-${k}" data-mode="${k}" aria-pressed="${mode()===k}" class="min-h-[56px] w-full rounded-xl border-2 text-lg font-bold ${mode()===k?'border-brand bg-brand text-white':'border-line bg-card active:bg-line'}">${x}</button>`).join('')}</div><button id="close" class="${sub} mt-5">完成</button>`;dlg.open?dlg.innerHTML=h:ask(h)}
-const blank=()=>({st:{},wrong:[],last:{},ses:null,sub:'ue'});
-const tag=c=>c.b==='EDA'?BOOK.EDA[0]:BOOK[c.b][0]+' Ch '+c.n;
-// 模考題庫：選項維持原檔順序；exam 為整份依題號作答
-const EX=Q.filter(q=>CH.find(c=>c.id===q.c).b==='EDA').sort((a,b)=>+a.id.slice(5)-b.id.slice(5)).map(q=>q.id),isEx=id=>EX.includes(id);
-const pic=i=>{const [w,h,u]=IMG[i];return `<div class="mt-3 overflow-x-auto rounded-xl border-2 border-line bg-white p-2" tabindex="0" role="group" aria-label="原檔附圖，可左右滑動"><img src="${u}" alt="原檔附圖" width="${w}" height="${h}" style="height:auto;max-width:none;width:${w>800?'720px':'100%'}"></div>`};
+const blank=()=>({st:{},wrong:[],last:{},ses:null,sub:'ue',ex:{},res:{}});
+const tag=c=>c.b==='EX'?c.name:BOOK[c.b][0]+' Ch '+c.n;
+// 模考題庫：每家醫院一章（s 為 ex），題目照題號，選項維持原檔順序，全部答完交卷後才顯示答案
+const XS=Object.fromEntries(CH.filter(c=>c.s==='ex').map(c=>[c.id,Q.filter(q=>q.c===c.id).map(q=>q.id)])),EX=new Set(Object.values(XS).flat()),isEx=id=>EX.has(id);
+const pic=i=>{const [w,h,u]=IMG[i];return `<div class="mt-3 overflow-x-auto rounded-xl border-2 border-line bg-white p-2" tabindex="0" role="group" aria-label="原檔附圖，可左右滑動"><img src="${u}" alt="原檔附圖" decoding="async" width="${w}" height="${h}" style="height:auto;max-width:none;width:${w>800?'720px':'100%'}"></div>`};
 const none=()=>[null,null,null,null];
 const hits=(id,a)=>byId[id].o.filter((o,k)=>o[0]===a[k]).length;
 let canSave=true;
@@ -77701,29 +77731,41 @@ function clean(d){
   for(const q of Q){const v=d.st&&d.st[q.id];if(Array.isArray(v)&&v[0]>0&&v[1]>=0&&v[1]<=v[0]&&v[2]>=0&&v[2]<=v[0]*4)r.st[q.id]=v.slice(0,3).map(Math.floor)}
   if(Array.isArray(d.wrong))r.wrong=[...new Set(d.wrong)].filter(i=>byId[i]);
   for(const c of CH){const v=d.last&&d.last[c.id];if(Array.isArray(v)&&v[1]>0)r.last[c.id]=[+v[0]||0,+v[1]||0]}
-  const s=d.ses;
+  const row=(v,z)=>Array.isArray(v)&&v.length===4&&v.every(x=>x===0||x===1||z&&x===null);
+  for(const c in XS){
+    const e=d.ex&&d.ex[c],f=d.res&&d.res[c];
+    if(e&&e.a)r.ex[c]={a:Object.fromEntries(XS[c].filter(i=>row(e.a[i],1)).map(i=>[i,e.a[i]])),i:Math.min(Math.max(Math.floor(+e.i)||0,0),XS[c].length-1),open:!!e.open};
+    if(f&&f.a&&XS[c].every(i=>row(f.a[i])))r.res[c]={a:Object.fromEntries(XS[c].map(i=>[i,f.a[i]])),at:+f.at||0};
+  }
+  let s=d.ses;
+  // 舊版模考題庫的未完成測驗，把已作答的部分搬進考試模式
+  if(s&&(s.mode==='exam'||s.mode>=6001&&s.mode<=6020)&&Array.isArray(s.ids)&&Array.isArray(s.ans)){
+    const c=XS[6100]&&s.ids.every(i=>XS[6100].includes(i))?6100:0;
+    if(c&&!r.ex[c]){const a={};s.ids.forEach((id,n)=>{const v=s.ans[n]||(n===s.i?s.dr:null);if(row(v,1)&&v.some(x=>x!==null))a[id]=v});r.ex[c]={a,i:Math.max(0,XS[c].indexOf(s.ids[s.i])),open:false}}
+    s=null;
+  }
   if(s&&Array.isArray(s.ids)&&s.ids.length&&s.ids.every(i=>byId[i])&&Array.isArray(s.ord)&&s.ord.length===s.ids.length&&s.ord.every(o=>Array.isArray(o)&&[...o].sort().join()==='0,1,2,3')&&Array.isArray(s.ans)&&s.ans.length<=s.ids.length&&s.ans.every(a=>Array.isArray(a)&&a.length===4&&a.every(x=>x===0||x===1))&&s.i>=0&&s.i<s.ids.length)
-    r.ses={mode:CH.some(c=>c.id===s.mode)||['wrong','mix','exam'].includes(s.mode)?s.mode:'mix',ids:s.ids,ord:s.ord,ans:s.ans,i:s.i,dr:Array.isArray(s.dr)&&s.dr.length===4?s.dr.map(x=>x===0||x===1?x:null):none()};
+    r.ses={mode:CH.some(c=>c.id===s.mode)||['wrong','mix'].includes(s.mode)?s.mode:'mix',ids:s.ids,ord:s.ord,ans:s.ans,i:s.i,dr:Array.isArray(s.dr)&&s.dr.length===4?s.dr.map(x=>x===0||x===1?x:null):none()};
   if(SUB.some(x=>x[0]===d.sub))r.sub=d.sub;
   return r;
 }
 function load(){try{const v=localStorage.getItem(KEY);localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t');if(v)return clean(JSON.parse(v));
   // 第一版是單選題，計分方式不同，只沿用錯題清單
   const o=localStorage.getItem(OLD);return clean(o?{wrong:JSON.parse(o).wrong}:null)}catch(e){try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t')}catch(_){canSave=false}return blank()}}
-let D=load(), view=D.ses?'quiz':'home';
+let D=load(), xid=Object.keys(D.ex).find(c=>D.ex[c].open),view=xid?'exam':D.ses?'quiz':'home',only=false;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){canSave=false}}
 
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const pct=(a,b)=>b?Math.round(a/b*100):0;
+const pct=(a,b)=>b?a<b?Math.min(99,Math.round(a/b*100)):100:0;
 const total=ids=>ids.reduce((r,i)=>{const v=D.st[i];return v?[r[0]+v[0],r[1]+v[1],r[2]+1,r[3]+v[2]]:r},[0,0,0,0]);
-const label=m=>m==='wrong'?'錯題重練':m==='mix'?'跨章隨機 10 題':m==='exam'?'義大醫院整份 100 題':CH.find(c=>c.id===m).name;
+const label=m=>m==='wrong'?'錯題重練':m==='mix'?'跨章隨機 10 題':CH.find(c=>c.id===m).name;
 const btn='flex min-h-[56px] w-full items-center justify-center rounded-2xl px-5 py-3 text-lg font-bold ';
 const main=btn+'bg-brand text-white active:opacity-80 ', sub=btn+'border-2 border-line bg-card active:bg-line ';
 
 function start(mode,ids){
-  if(!ids)ids=mode==='wrong'?shuffle(D.wrong):mode==='mix'?shuffle(Q.map(q=>q.id)).slice(0,10):mode==='exam'?EX:shuffle(Q.filter(q=>q.c===mode).map(q=>q.id));
+  if(!ids)ids=mode==='wrong'?shuffle(D.wrong):mode==='mix'?shuffle(Q.filter(q=>!isEx(q.id)).map(q=>q.id)).slice(0,10):shuffle(Q.filter(q=>q.c===mode).map(q=>q.id));
   if(!ids.length)return;
-  const k=CH.find(c=>c.id===mode);if(k)D.sub=k.s;else if(mode==='exam')D.sub='ex';
+  const k=CH.find(c=>c.id===mode);if(k)D.sub=k.s;
   D.ses={mode,ids,ord:ids.map(i=>isEx(i)?[0,1,2,3]:shuffle([0,1,2,3])),ans:[],i:0,dr:none()};
   save();go('quiz');
 }
@@ -77761,13 +77803,13 @@ function home(){
    ${s?`<button id="resume" class="${main}">繼續作答（第 ${s.i+1} / ${s.ids.length} 題）</button>`:''}
    <section><h2 class="text-xl font-extrabold">選擇章節</h2><p class="mb-3 mt-1 text-[15px] text-dim">每題四個選項，各自判斷 ○ 或 ✕。百分比是四項全對的比率。</p>
     <div role="group" aria-label="科別" class="mb-4 grid grid-cols-2 gap-2">${SUB.map(([k,x])=>`<button id="sub-${k}" data-sub="${k}" aria-pressed="${D.sub===k}" class="min-h-[52px] rounded-xl border-2 text-[17px] font-bold ${D.sub===k?'border-brand bg-brand text-white':'border-line bg-card active:bg-line'}">${x}</button>`).join('')}</div>
-    ${D.sub==='ue'?`<div class="mb-4 rounded-2xl bg-brand p-3">${arm()}</div>`:''}${D.sub==='ex'?`<div class="mb-4 space-y-3"><p class="text-[15px] text-dim">題目、選項、答案與說明都照義大醫院原檔，選項順序不打散。答案有疑問的題目，對完答案後會附註。</p><button id="exam" class="${main}">整份 100 題，依題號作答</button></div>`:''}<div class="space-y-3">${L.map((c,n)=>{
+    ${D.sub==='ue'?`<div class="mb-4 rounded-2xl bg-brand p-3">${arm()}</div>`:''}${D.sub==='ex'?examHome(L):`<div class="space-y-3">${L.map((c,n)=>{
      const ids=Q.filter(q=>q.c===c.id).map(q=>q.id),a=total(ids),l=D.last[c.id];
      return `${n&&L[n-1].joint===c.joint?'':`<h3 class="pt-2 text-lg font-extrabold">${c.joint}</h3>`}<button id="ch-${c.id}" data-ch="${c.id}" class="block w-full rounded-2xl border-2 border-line bg-card p-4 text-left active:bg-line">
       <span class="flex items-start justify-between gap-3"><span class="text-lg font-bold leading-snug">${c.name}</span><span class="shrink-0 text-lg font-extrabold tabular-nums text-link">${a[0]?pct(a[1],a[0])+'%':''}</span></span>
       <span class="mt-0.5 block text-[15px] text-dim">${tag(c)}，${ids.length} 題${l?`，上次全對 ${l[0]} / ${l[1]}`:''}</span>
       <span class="mt-3 block h-2 overflow-hidden rounded-full bg-line"><span class="block h-full rounded-full bg-brand" style="width:${a[2]/ids.length*100}%"></span></span>
-      <span class="mt-1 block text-[15px] text-dim">已做 ${a[2]} 題</span></button>`}).join('')}</div></section>
+      <span class="mt-1 block text-[15px] text-dim">已做 ${a[2]} 題</span></button>`}).join('')}</div>`}</section>
    <section class="space-y-3"><h2 class="text-xl font-extrabold">複習</h2>
     <button id="wrong" ${w?'':'disabled'} class="${btn} bg-accent text-black active:opacity-80 disabled:bg-line disabled:text-dim">${w?`錯題重練（${w} 題）`:'目前沒有錯題'}</button>
     <button id="mix" class="${sub}">跨章隨機 10 題</button>
@@ -77775,12 +77817,84 @@ function home(){
    <section class="space-y-3 border-t-2 border-line pt-6"><h2 class="text-xl font-extrabold">作答紀錄</h2>
     <p class="text-[15px] text-dim">紀錄只存在這支手機的瀏覽器。清除瀏覽資料或換手機前，請先備份。</p>
     <div class="grid grid-cols-2 gap-3"><button id="backup" class="${sub}">備份與還原</button><button id="reset" class="${sub} text-bad">清除紀錄</button></div></section>
-   <p class="text-[15px] text-dim">題目由 AI 依教材原文編寫，尚未經專科醫師審題。「模考題庫」為義大醫院考題，內容照原檔。臨床決策請以原文與最新指引為準。</p>
+   <p class="text-[15px] text-dim">題目由 AI 依教材原文編寫，尚未經專科醫師審題。「模考題庫」為各醫院考題，內容照原檔。臨床決策請以原文與最新指引為準。</p>
   </main>`;
 }
+const sg=v=>v?'○ 正確':'✕ 錯誤';
+const judge=(k,n,cur)=>`<div class="mt-3 grid grid-cols-2 gap-3">${[1,0].map(v=>`<button id="p-${n}-${v}" data-k="${k}" data-v="${v}" aria-pressed="${cur===v}" class="min-h-[56px] rounded-xl border-2 text-lg font-bold ${cur===v?'border-brand bg-brand text-white':'border-line bg-paper active:border-brand'}">${sg(v)}</button>`).join('')}</div>`;
+function card(q,k,n,a){
+  const [t,x,why,star,im]=q.o[k],ok=a[k]===t;
+  return `<div class="rounded-2xl border-2 p-4 ${ok?'border-good bg-goodbg':'border-bad bg-badbg'}">
+      <p class="flex gap-3"><span class="shrink-0 text-lg font-extrabold">${L[n]}</span><span class="flex-1">${x}${star?' <span class="text-star" aria-label="重點">★</span>':''}</span></p>
+      <p class="mt-3 font-extrabold ${ok?'text-good':'text-bad'}">答案 ${sg(t)}${ok?'，你答對了':`，你選 ${sg(a[k])}`}</p>${why?`<p class="mt-1 break-words">${why}</p>`:''}${(im||[]).map(pic).join('')}</div>`;
+}
+const note=q=>q.n?`<div class="rounded-2xl bg-tip p-4"><h3 class="text-lg font-extrabold">答案待確認</h3><p class="mt-1">${q.n}</p><p class="mt-2 text-[15px]">這段是 AI 整理時加的附註，不在原檔。計分仍照原檔答案。</p></div>`:'';
+
+// 模擬考
+const chOf=id=>CH.find(c=>c.id===+id),full=v=>!!v&&!v.includes(null),nAns=c=>XS[c].filter(i=>full(D.ex[c].a[i])).length;
+const score=c=>XS[c].filter(i=>hits(i,D.res[c].a[i])===4).length;
+const day=t=>{const d=new Date(t);return t?`${d.getMonth()+1}/${d.getDate()}`:''};
+function examHome(L){
+  return `<p class="mb-3 text-[15px] text-dim">整份答完才能交卷，交卷後一次顯示總分、答案與說明。作答會自動儲存，可以中途離開再繼續。</p><div class="space-y-3">${L.map(c=>{
+    const n=XS[c.id].length,e=D.ex[c.id],f=D.res[c.id],k=e?nAns(c.id):0;
+    return `<div class="rounded-2xl border-2 border-line bg-card p-4"><h3 class="text-xl font-extrabold leading-snug">${c.name}</h3><p class="mt-0.5 text-[15px] text-dim">${n} 題${f?`，上次全對 ${score(c.id)} / ${n}${f.at?`（${day(f.at)}）`:''}`:''}</p>
+     ${e?`<div class="mt-3 h-2 overflow-hidden rounded-full bg-line"><div class="h-full rounded-full bg-brand" style="width:${k/n*100}%"></div></div>`:''}
+     <button id="x-${c.id}" data-exam="${c.id}" class="${main} mt-4">${e?`繼續作答（已答 ${k} / ${n}）`:f?'重新考一次':'開始模擬考'}</button>
+     ${f?`<button id="r-${c.id}" data-res="${c.id}" class="${sub} mt-3">看上次成績與詳解</button>`:''}</div>`}).join('')}</div>`;
+}
+function openExam(c){xid=String(c);D.sub='ex';if(!D.ex[c])D.ex[c]={a:{},i:0};D.ex[c].open=true;save();go('exam')}
+function exam(){
+  const e=D.ex[xid],ids=XS[xid],n=ids.length,q=byId[ids[e.i]],v=e.a[q.id]||none(),k=nAns(xid),end=e.i===n-1;
+  return `<header class="sticky top-0 z-10 border-b-2 border-line bg-paper px-4 pb-3 pt-2">
+    <div class="flex items-center justify-between gap-2"><button id="leave" class="-ml-2 min-h-[48px] shrink-0 px-2 text-[17px] font-bold text-link">離開</button>
+    <span class="truncate text-base font-bold tabular-nums">已答 ${k} / ${n}</span><button id="sheet" class="-mr-2 min-h-[48px] shrink-0 px-2 text-[17px] font-bold text-link">答題表</button></div>
+    <div class="h-2 overflow-hidden rounded-full bg-line"><div class="h-full rounded-full bg-brand" style="width:${k/n*100}%"></div></div></header>
+  <main class="px-4 pt-5 ${k===n?'pb-56':'pb-36'}">
+   <p class="text-[15px] text-dim">${tag(chOf(xid))}　${q.t}</p>
+   ${q.s?`<p class="mt-2 text-lg leading-[1.7]">${q.s}</p>`:''}
+   <h2 tabindex="-1" class="mt-2 text-xl font-extrabold leading-snug outline-none">${e.i+1}. ${q.q}</h2>
+   <p class="mt-1 text-[15px] text-dim">可能有一至四個正確，請逐項判斷。</p>
+   <div class="mt-5 space-y-4">${[0,1,2,3].map(k=>`<div role="group" aria-labelledby="t-${k}" class="rounded-2xl border-2 border-line bg-card p-4"><p id="t-${k}" class="flex gap-3"><span class="shrink-0 text-lg font-extrabold">${L[k]}</span><span class="flex-1">${q.o[k][1]}</span></p>${judge(k,k,v[k])}</div>`).join('')}</div>
+  </main>
+  <div class="fixed inset-x-0 bottom-0 border-t-2 border-line bg-paper px-4 pb-6 pt-3"><div class="mx-auto max-w-xl space-y-3">${k===n?`<button id="submit" class="${main}">交卷</button>`:''}
+   <div class="grid grid-cols-2 gap-3"><button id="xprev" ${e.i?'':'disabled'} class="${sub} disabled:opacity-40">上一題</button>${end&&k<n?`<button id="xgap" class="${main}">跳到未答題</button>`:`<button id="xnext" ${end?'disabled':''} class="${k===n?sub:main} disabled:opacity-40">下一題</button>`}</div></div></div>`;
+}
+function xgo(i){D.ex[xid].i=i;save();dlg.close();go('exam')}
+function sheet(){
+  const e=D.ex[xid],n=XS[xid].length,k=nAns(xid);
+  ask(`<div class="flex items-center justify-between gap-3"><h2 class="text-xl font-extrabold">答題表</h2><button id="close" class="min-h-[48px] px-2 text-[17px] font-bold text-link">關閉</button></div>
+   <p class="text-[15px] text-dim">${k===n?'全部答完，可以交卷。':`還有 ${n-k} 題未完成。藍底為已答完，黃底為只答了一部分。`}</p>
+   <div class="mt-3 grid grid-cols-5 gap-2">${XS[xid].map((id,i)=>{const v=e.a[id],f=full(v),h=v&&!f&&v.some(x=>x!==null);return `<button data-go="${i}" aria-label="第 ${i+1} 題，${f?'已答完':h?'部分作答':'未答'}" ${i===e.i?'aria-current="true"':''} class="min-h-[48px] rounded-xl border-2 text-base font-bold tabular-nums ${f?'border-brand bg-brand text-white':h?'border-accent bg-accent text-black':'border-line bg-card'} ${i===e.i?'underline underline-offset-4':''}">${i+1}</button>`}).join('')}</div>
+   <button id="xwipe" class="${sub} mt-5 text-bad">清除作答，重新開始</button>`);
+}
+function submit(){
+  const e=D.ex[xid];if(nAns(xid)<XS[xid].length)return;
+  for(const id of XS[xid]){const h=hits(id,e.a[id]),v=D.st[id]||[0,0,0];D.st[id]=[v[0]+1,v[1]+(h===4?1:0),v[2]+h];D.wrong=D.wrong.filter(x=>x!==id);if(h<4)D.wrong.push(id)}
+  D.res[xid]={a:e.a,at:Date.now()};delete D.ex[xid];only=false;save();dlg.close();go('exres');
+}
+function exres(){
+  const r=D.res[xid].a,ids=XS[xid],n=ids.length,ok=score(xid),m=ids.reduce((x,i)=>x+hits(i,r[i]),0),show=ids.filter(i=>!only||hits(i,r[i])<4);
+  return `<header class="bg-brand px-5 pb-8 pt-8 text-white"><h1 tabindex="-1" class="text-xl font-bold outline-none">${chOf(xid).name}模擬考成績</h1>
+   <p class="mt-3 text-7xl font-extrabold leading-none tabular-nums">${ok}<span class="text-3xl"> / ${n}</span></p><p class="mt-3 text-lg">四項全對的題數</p><p class="mt-1 text-lg">選項答對 ${m} / ${n*4}（${pct(m,n*4)}%）</p></header>
+  <main class="px-4 pb-36 pt-6"><h2 class="text-xl font-extrabold">${only?`答錯的 ${n-ok} 題`:`全部 ${n} 題的答案與說明`}</h2>
+   <p class="mt-1 text-[15px] text-dim">${ok<n?'任一選項判斷錯誤的題目已加入錯題。':'全部答對。'}</p>
+   <div class="divide-y-2 divide-line">${show.map(id=>{const q=byId[id],h=hits(id,r[id]),i=ids.indexOf(id);
+    return `<article id="xq-${i}" tabindex="-1" class="scroll-mt-4 py-7 outline-none"><h3 class="text-lg font-extrabold leading-snug">${i+1}. ${q.q}</h3>${q.s?`<p class="mt-2">${q.s}</p>`:''}
+     <p class="mt-3 flex flex-wrap gap-x-4 rounded-xl px-4 py-2 font-extrabold text-onmark ${h===4?'bg-good':'bg-bad'}"><span>${h===4?'四項全對':`答對 ${h} / 4 項`}</span><span>正確選項：${q.o.map((o,k)=>o[0]?L[k]:'').filter(Boolean).join('、')}</span></p>
+     <div class="mt-4 space-y-4">${[0,1,2,3].map(k=>card(q,k,k,r[id])).join('')}</div>${q.n?`<div class="mt-4">${note(q)}</div>`:''}
+     <p class="mt-3 text-[15px] text-dim">原檔標示：${q.sec}</p></article>`}).join('')}</div>
+  </main>
+  <div class="fixed inset-x-0 bottom-0 border-t-2 border-line bg-paper px-4 pb-6 pt-3"><div class="mx-auto grid max-w-xl grid-cols-3 gap-2">${[['home','回選單'],['xjump','題號'],['only',only?'看全部':'只看錯題']].map(([i,x])=>`<button id="${i}" ${i==='only'&&ok===n?'disabled':''} class="min-h-[56px] rounded-2xl border-2 border-line bg-card text-[17px] font-bold active:bg-line disabled:opacity-40">${x}</button>`).join('')}</div></div>`;
+}
+function jump(){
+  const r=D.res[xid].a;
+  ask(`<div class="flex items-center justify-between gap-3"><h2 class="text-xl font-extrabold">題號</h2><button id="close" class="min-h-[48px] px-2 text-[17px] font-bold text-link">關閉</button></div><p class="text-[15px] text-dim">綠底為四項全對，紅底為有答錯。</p>
+   <div class="mt-3 grid grid-cols-5 gap-2">${XS[xid].map((id,i)=>{const ok=hits(id,r[id])===4;return `<button data-see="${i}" aria-label="第 ${i+1} 題，${ok?'全對':'有答錯'}" class="min-h-[48px] rounded-xl text-base font-bold tabular-nums text-onmark ${ok?'bg-good':'bg-bad'}">${i+1}</button>`}).join('')}</div>`);
+}
+function see(i){dlg.close();if(!$('#xq-'+i)){only=false;render()}const a=$('#xq-'+i);a.scrollIntoView({block:'start'});a.focus({preventScroll:true})}
+
 function quiz(){
   const s=D.ses,q=byId[s.ids[s.i]],o=s.ord[s.i],a=s.ans[s.i],done=!!a,h=done?hits(q.id,a):0,c=CH.find(c=>c.id===q.c),last=s.i===s.ids.length-1,left=s.dr.filter(x=>x===null).length;
-  const sg=v=>v?'○ 正確':'✕ 錯誤';
   return `<header class="sticky top-0 z-10 border-b-2 border-line bg-paper px-4 pb-3 pt-2">
     <div class="flex items-center justify-between gap-2"><button id="exit" class="-ml-2 min-h-[48px] shrink-0 px-2 text-[17px] font-bold text-link">離開</button>
     <span class="truncate text-base font-bold">${label(s.mode)}</span><span class="shrink-0 text-base font-bold tabular-nums">${s.i+1} / ${s.ids.length}</span></div>
@@ -77789,15 +77903,12 @@ function quiz(){
    <p class="text-[15px] text-dim">${tag(c)}　${q.t}</p>
    ${q.s?`<p class="mt-2 text-lg leading-[1.7]">${q.s}</p>`:''}
    <h2 tabindex="-1" class="mt-4 text-xl font-extrabold leading-snug outline-none">${q.q}</h2>
-   ${done?`<div id="exp" class="mt-5 scroll-mt-24 rounded-2xl px-4 py-3 text-onmark ${h===4?'bg-good':'bg-bad'}" role="status"><p class="text-2xl font-extrabold">${h===4?'四項全對':`答對 ${h} / 4 項`}</p><p class="font-bold">正確選項：${o.map((k,n)=>q.o[k][0]?L[n]:'').filter(Boolean).join('、')}</p></div>`:'<p class="mt-1 text-[15px] text-dim">可能有一至四個正確，請逐項判斷。'+(c.b==='EDA'?'':'★ 為重點考點。')+'</p>'}
+   ${done?`<div id="exp" class="mt-5 scroll-mt-24 rounded-2xl px-4 py-3 text-onmark ${h===4?'bg-good':'bg-bad'}" role="status"><p class="text-2xl font-extrabold">${h===4?'四項全對':`答對 ${h} / 4 項`}</p><p class="font-bold">正確選項：${o.map((k,n)=>q.o[k][0]?L[n]:'').filter(Boolean).join('、')}</p></div>`:'<p class="mt-1 text-[15px] text-dim">可能有一至四個正確，請逐項判斷。'+(c.b==='EX'?'':'★ 為重點考點。')+'</p>'}
    <div class="mt-5 space-y-4">${o.map((k,n)=>{
-     const [t,x,why,star,im]=q.o[k],ok=done&&a[k]===t;
-     return `<div role="group" aria-labelledby="t-${n}" class="rounded-2xl border-2 p-4 ${done?ok?'border-good bg-goodbg':'border-bad bg-badbg':'border-line bg-card'}">
-      <p id="t-${n}" class="flex gap-3"><span class="shrink-0 text-lg font-extrabold">${L[n]}</span><span class="flex-1">${x}${star?' <span class="text-star" aria-label="重點">★</span>':''}</span></p>
-      ${done?`<p class="mt-3 font-extrabold ${ok?'text-good':'text-bad'}">答案 ${sg(t)}${ok?'，你答對了':`，你選 ${sg(a[k])}`}</p>${why?`<p class="mt-1 break-words">${why}</p>`:''}${(im||[]).map(pic).join('')}`
-      :`<div class="mt-3 grid grid-cols-2 gap-3">${[1,0].map(v=>`<button id="p-${n}-${v}" data-k="${k}" data-v="${v}" aria-pressed="${s.dr[k]===v}" class="min-h-[56px] rounded-xl border-2 text-lg font-bold ${s.dr[k]===v?'border-brand bg-brand text-white':'border-line bg-paper active:border-brand'}">${sg(v)}</button>`).join('')}</div>`}</div>`}).join('')}</div>
-   ${done&&c.b==='EDA'?`<section class="mt-7 space-y-6">${q.n?`<div class="rounded-2xl bg-tip p-4"><h3 class="text-lg font-extrabold">答案待確認</h3><p class="mt-1">${q.n}</p><p class="mt-2 text-[15px]">這段是 AI 整理時加的附註，不在原檔。計分仍照原檔答案。</p></div>`:''}
-    <div class="text-base"><h3 class="text-lg font-extrabold">出處</h3><p class="mt-1">義大醫院考題，${q.t}<br><span class="text-dim">原檔標示：${q.sec}</span></p></div></section>`:done?`<section class="mt-7 space-y-6">
+     return done?card(q,k,n,a):`<div role="group" aria-labelledby="t-${n}" class="rounded-2xl border-2 p-4 border-line bg-card">
+      <p id="t-${n}" class="flex gap-3"><span class="shrink-0 text-lg font-extrabold">${L[n]}</span><span class="flex-1">${q.o[k][1]}${q.o[k][3]?' <span class="text-star" aria-label="重點">★</span>':''}</span></p>${judge(k,n,s.dr[k])}</div>`}).join('')}</div>
+   ${done&&c.b==='EX'?`<section class="mt-7 space-y-6">${note(q)}
+    <div class="text-base"><h3 class="text-lg font-extrabold">出處</h3><p class="mt-1">${c.name}考題，${q.t}<br><span class="text-dim">原檔標示：${q.sec}</span></p></div></section>`:done?`<section class="mt-7 space-y-6">
     <div class="rounded-2xl bg-tip p-4"><h3 class="text-lg font-extrabold">考試重點</h3><p class="mt-1">${q.k}</p></div>
     <div class="text-base"><h3 class="text-lg font-extrabold">教材出處</h3><p class="mt-1">${BOOK[c.b][1]}，Ch ${c.n}<br><span class="text-dim">${c.en}</span></p>
      <ul class="mt-2 space-y-2">${q.r.map(([x,p])=>`<li>${x}<span class="block font-bold">${c.b==='RW'||c.b==='BM'?'PDF ':c.b==='RWF'?'全本 PDF ':c.b==='RWC'?'原書整章範圍':''}第 ${p} 頁</span></li>`).join('')}</ul>
@@ -77816,9 +77927,9 @@ function done(){
    <button id="again" class="${main}">重練這 ${miss.length} 題</button>`:'<p class="text-lg font-bold">全部答對，這次沒有新增錯題。</p>'}
    ${r.mode==='wrong'?'':`<button id="redo" class="${sub}">${r.mode==='mix'?'再抽 10 題':'整章再做一次'}</button>`}<button id="home" class="${sub}">回到章節選單</button></main>`;
 }
-function render(){if(view==='quiz'&&!D.ses)view='home';app.innerHTML=view==='quiz'?quiz():view==='done'?done():home()}
+function render(){if(view==='quiz'&&!D.ses||view==='exam'&&!D.ex[xid]||view==='exres'&&!D.res[xid])view='home';app.innerHTML=view==='quiz'?quiz():view==='done'?done():view==='exam'?exam():view==='exres'?exres():home()}
 
-function pick(k,v,id){D.ses.dr[k]=v;save();render();$('#'+id).focus({preventScroll:true})}
+function pick(k,v,id){if(view==='exam'){const e=D.ex[xid],i=XS[xid][e.i];(e.a[i]=e.a[i]||none())[k]=v}else D.ses.dr[k]=v;save();render();$('#'+id).focus({preventScroll:true})}
 function check(){
   const s=D.ses,id=s.ids[s.i];if(s.ans[s.i]||s.dr.includes(null))return;
   const a=s.dr,h=hits(id,a),v=D.st[id]||[0,0,0];
@@ -77833,15 +77944,23 @@ function next(){
   if(CH.some(c=>c.id===s.mode)&&s.ids.length===Q.filter(q=>q.c===s.mode).length)D.last[s.mode]=[n,s.ids.length];
   D.ses=null;save();go('done');
 }
-const code=()=>btoa(JSON.stringify({v:2,st:D.st,wrong:D.wrong,last:D.last,sub:D.sub}));
+const code=()=>btoa(JSON.stringify({v:2,st:D.st,wrong:D.wrong,last:D.last,sub:D.sub,ex:D.ex,res:D.res}));
 function ask(html){dlg.innerHTML=html;dlg.showModal()}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.k!==undefined)return pick(+b.dataset.k,+b.dataset.v,b.id);
   if(b.dataset.mode)return setMode(b.dataset.mode);
   if(b.dataset.sub){D.sub=b.dataset.sub;save();render();return $('#'+b.id).focus({preventScroll:true})}
+  if(b.dataset.exam)return openExam(b.dataset.exam);
+  if(b.dataset.res){xid=b.dataset.res;only=false;return go('exres')}
+  if(b.dataset.go)return xgo(+b.dataset.go);
+  if(b.dataset.see)return see(+b.dataset.see);
   if(b.dataset.ch){const m=+b.dataset.ch;return startAsk(m)}
-  ({resume:()=>go('quiz'),wrong:()=>startAsk('wrong'),mix:()=>startAsk('mix'),exam:()=>startAsk('exam'),exit:()=>go('home'),next,check,home:()=>go('home'),
+  ({resume:()=>go('quiz'),wrong:()=>startAsk('wrong'),mix:()=>startAsk('mix'),leave:()=>{D.ex[xid].open=false;save();go('home')},sheet,xprev:()=>xgo(D.ex[xid].i-1),xnext:()=>xgo(D.ex[xid].i+1),xgap:()=>xgo(XS[xid].findIndex(i=>!full(D.ex[xid].a[i]))),
+    submit:()=>ask(`<h2 class="text-xl font-extrabold">確定交卷？</h2><p class="mt-2">交卷後會顯示總分與所有題目的答案，不能再修改作答。</p><div class="mt-5 grid grid-cols-2 gap-3"><button id="close" class="${sub}">再檢查</button><button id="hand" class="${main}">交卷</button></div>`),hand:submit,
+    xwipe:()=>{dlg.innerHTML=`<h2 class="text-xl font-extrabold">清除這份考題的作答？</h2><p class="mt-2">已答的 ${nAns(xid)} 題會刪除，無法復原。以前交卷的成績不受影響。</p><div class="mt-5 grid grid-cols-2 gap-3"><button id="close" class="${sub}">取消</button><button id="xclear" class="${btn} bg-bad text-onmark">清除</button></div>`},
+    xclear:()=>{D.ex[xid]={a:{},i:0,open:true};save();dlg.close();go('exam')},xjump:jump,only:()=>{only=!only;go('exres')},
+    exit:()=>go('home'),next,check,home:()=>go('home'),
     again:()=>start('wrong',shuffle(result.ids.filter((id,i)=>hits(id,result.ans[i])<4))),redo:()=>start(result.mode),
     close:()=>dlg.close(),look:lookAsk,
     reset:()=>ask(`<h2 class="text-xl font-extrabold">清除所有紀錄？</h2><p class="mt-2">答對率、錯題與未完成的測驗都會刪除，無法復原。</p><div class="mt-5 grid grid-cols-2 gap-3"><button id="close" class="${sub}">取消</button><button id="wipe" class="${btn} bg-bad text-onmark">清除</button></div>`),
